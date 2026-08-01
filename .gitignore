@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+*.log
+.env
+.env.local
+/dev.db
+/dev.db-shm
+/dev.db-wal
+/storage/public/*
+/storage/private/*
+!/storage/public/.gitkeep
+!/storage/private/.gitkeep
+.DS_Store
+smoke-test.sh

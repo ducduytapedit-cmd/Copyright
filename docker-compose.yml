@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET}
+      ADMIN_PASSWORD_HASH_B64: ${ADMIN_PASSWORD_HASH_B64}
+      SITE_NAME: ${SITE_NAME:-My Copyright Portfolio}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      DATABASE_URL: file:/app/data/production.db
+    volumes:
+      - portfolio_data:/app/data
+      - portfolio_storage:/app/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  portfolio_data:
+  portfolio_storage:

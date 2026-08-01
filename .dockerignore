@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.local
+dev.db
+dev.db-shm
+dev.db-wal
+storage/public/*
+storage/private/*
+!storage/public/.gitkeep
+!storage/private/.gitkeep
+smoke-test.sh
+*.log
+npm-debug.log*
